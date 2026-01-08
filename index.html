@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen px-10 py-8 font-sans">
+
+  <!-- Header -->
+  <header class="mb-10">
+    <h1 class="text-4xl font-semibold text-slate-800">Dashboard</h1>
+    <p class="text-slate-500 mt-2">
+      Hola, <span class="font-medium text-slate-700">Administrador</span>. Aquí tienes el resumen general.
+    </p>
+  </header>
+
+  <!-- Cards estadísticas -->
+  <section class="grid grid-cols-4 gap-8 mb-10">
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Usuarios totales</p>
+      <p class="text-3xl font-bold text-slate-800 mt-3">8,249</p>
+
+      <div class="flex items-center gap-2 mt-4">
+        <span class="text-green-600 text-sm font-medium">▲ +324</span>
+        <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full">
+          +4.1%
+        </span>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">Comparado con la semana pasada</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Ingresos</p>
+      <p class="text-3xl font-bold text-slate-800 mt-3">$24,780</p>
+
+      <div class="flex items-center gap-2 mt-4">
+        <span class="text-green-600 text-sm font-medium">▲ +$1,280</span>
+        <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full">
+          +5.4%
+        </span>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">Comparado con el mes pasado</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Sesiones activas</p>
+      <p class="text-3xl font-bold text-slate-800 mt-3">1,342</p>
+
+      <div class="flex items-center gap-2 mt-4">
+        <span class="text-red-600 text-sm font-medium">▼ -54</span>
+        <span class="text-xs text-red-600 bg-red-100 px-2 py-0.5 rounded-full">
+          -3.8%
+        </span>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">Comparado con ayer</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Tasa de conversión</p>
+      <p class="text-3xl font-bold text-slate-800 mt-3">3.62%</p>
+
+      <div class="flex items-center gap-2 mt-4">
+        <span class="text-green-600 text-sm font-medium">▲ +0.4%</span>
+        <span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full">
+          +1.2%
+        </span>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">Comparado con el mes pasado</p>
+    </div>
+
+  </section>
+
+  <!-- Gráficas -->
+  <section class="grid grid-cols-2 gap-8">
+
+    <!-- Line chart -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 h-[380px]">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-slate-700">
+          Crecimiento de usuarios
+        </h2>
+        <span class="text-xs text-slate-400">2023 vs 2024</span>
+      </div>
+      <canvas id="lineChart"></canvas>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 h-[380px]">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-slate-700">
+          Ingresos mensuales
+        </h2>
+        <span class="text-xs text-slate-400">Año actual</span>
+      </div>
+      <canvas id="barChart"></canvas>
+    </div>
+
+  </section>
+
+  <!-- Chart.js Script -->
+  <script>
+    // Gráfica de línea
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+        datasets: [
+          {
+            label: 'Usuarios 2024',
+            data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+            borderColor: 'rgb(59, 130, 246)',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            tension: 0.3,
+            fill: true
+          },
+          {
+            label: 'Usuarios 2023',
+            data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+            borderColor: 'rgb(107, 114, 128)',
+            backgroundColor: 'rgba(107, 114, 128, 0.1)',
+            tension: 0.3,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    // Gráfica de barras
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+        datasets: [{
+          label: 'Ingresos 2024 ($)',
+          data: [15000,16500,18000,19500,21000,22500,23000,24000,24780,26000,27500,29000],
+          backgroundColor: 'rgba(59, 130, 246, 0.8)'
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
